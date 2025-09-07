@@ -1,0 +1,56 @@
+{
+  "name": "CustomMetric",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name of the metric (e.g., 'Gym visits', 'Books read')"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of what this metric tracks"
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Keywords that trigger this metric when found in events"
+    },
+    "color": {
+      "type": "string",
+      "enum": [
+        "red",
+        "blue",
+        "green",
+        "yellow",
+        "purple",
+        "pink",
+        "orange"
+      ],
+      "default": "blue",
+      "description": "Color for displaying this metric"
+    },
+    "target_per_week": {
+      "type": "number",
+      "description": "Weekly goal for this metric"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether this metric is actively being tracked"
+    }
+  },
+  "required": [
+    "name",
+    "keywords"
+  ],
+  "rls": {
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "write": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

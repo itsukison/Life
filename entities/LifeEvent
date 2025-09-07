@@ -1,0 +1,95 @@
+{
+  "name": "LifeEvent",
+  "type": "object",
+  "properties": {
+    "raw_text": {
+      "type": "string",
+      "description": "The original text/voice input from user"
+    },
+    "event_summary": {
+      "type": "string",
+      "description": "Short summary of what happened"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the event occurred or started"
+    },
+    "start_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Specific start time of the event"
+    },
+    "end_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Specific end time of the event"
+    },
+    "people": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Names of people involved"
+    },
+    "activity": {
+      "type": "string",
+      "description": "General category of activity"
+    },
+    "location": {
+      "type": "string",
+      "description": "Where it happened"
+    },
+    "duration": {
+      "type": "string",
+      "description": "How long it lasted"
+    },
+    "duration_minutes": {
+      "type": "number",
+      "description": "Duration in minutes for calculations"
+    },
+    "mood": {
+      "type": "string",
+      "enum": [
+        "great",
+        "good",
+        "okay",
+        "bad",
+        "terrible"
+      ],
+      "description": "User's mood during the event"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional details or context"
+    },
+    "is_planned": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this is a planned future event"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "in_progress",
+        "planned",
+        "cancelled"
+      ],
+      "default": "completed",
+      "description": "Status of the event"
+    }
+  },
+  "required": [
+    "raw_text",
+    "event_summary"
+  ],
+  "rls": {
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "write": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}
